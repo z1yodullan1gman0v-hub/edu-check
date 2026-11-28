@@ -42,6 +42,7 @@
       <button type="button" class="nav-btn" data-tab="parents" id="nav-parents"></button>
       <button type="button" class="nav-btn" data-tab="timetable" id="nav-timetable"></button>
       <button type="button" class="nav-btn" data-tab="journal" id="nav-journal"></button>
+      <button type="button" class="nav-btn" data-tab="shop" id="nav-shop"></button>
     </div>
   </nav>
 
@@ -166,6 +167,31 @@
         </label>
 
         <button type="submit" class="btn btn-primary" id="btn-save-grade"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно добавления товара в магазин -->
+  <div class="modal-backdrop hidden" id="shopItemModal">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="shopModalTitle"></h2>
+        <button type="button" class="btn-close" data-close="shopItemModal" id="closeShopBtn"></button>
+      </div>
+      <form id="shopItemForm" class="modal-body form-stack">
+        <label class="field">
+          <span id="lbl-shop-title"></span>
+          <input type="text" id="shopItemTitleInput" required />
+        </label>
+        <label class="field">
+          <span id="lbl-shop-price"></span>
+          <input type="number" id="shopItemPriceInput" min="1" step="1" required />
+        </label>
+        <label class="field">
+          <span id="lbl-shop-desc"></span>
+          <input type="text" id="shopItemDescInput" />
+        </label>
+        <button type="submit" class="btn btn-primary" id="btn-save-shop-item"></button>
       </form>
     </div>
   </div>
