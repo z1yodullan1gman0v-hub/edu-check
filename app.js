@@ -8,6 +8,34 @@ const PARAM_ROLE = URL_PARAMS.get("role");
 const PARAM_PID = URL_PARAMS.get("pid");
 const PARAM_LANG = URL_PARAMS.get("lang");
 
+// Векторный логотип коина (тёмно-синий круг + белое дерево с белыми и серыми листьями)
+function getCoinIcon(extraClass = "") {
+  return `<svg class="coin-icon ${extraClass}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="50" cy="50" r="49" fill="#0d2c54"/>
+    <path d="M16 90 Q50 78 84 90 A49 49 0 0 1 16 90 Z" fill="#b4b8be"/>
+    <path d="M13 88 Q50 75 87 88 L85 91 Q50 79 15 91 Z" fill="#ffffff"/>
+    <path d="M45 83 C47 68 47 54 44 40 C40 31 32 26 23 23 C33 24 41 28 46 35 C47 26 48 19 49 14 C51 20 51 28 50 37 C56 30 65 25 75 23 C65 27 57 33 52 42 C51 50 51 56 51 61 C58 55 67 51 77 50 C67 53 58 58 52 66 C52 72 53 78 56 83 Z" fill="#ffffff"/>
+    <path d="M47 55 C38 49 29 47 20 48 C29 49 38 52 46 59 Z" fill="#ffffff"/>
+    <!-- Листья белые -->
+    <ellipse cx="49" cy="11" rx="3.2" ry="6.5" fill="#d0d4da"/>
+    <ellipse cx="38" cy="16" rx="3.2" ry="6.2" transform="rotate(-22 38 16)" fill="#ffffff"/>
+    <ellipse cx="60" cy="16" rx="3.2" ry="6.2" transform="rotate(22 60 16)" fill="#ffffff"/>
+    <ellipse cx="26" cy="21" rx="3.3" ry="6.5" transform="rotate(-48 26 21)" fill="#ffffff"/>
+    <ellipse cx="73" cy="21" rx="3.3" ry="6.5" transform="rotate(48 73 21)" fill="#ffffff"/>
+    <ellipse cx="18" cy="34" rx="3.3" ry="6.5" transform="rotate(-68 18 34)" fill="#ffffff"/>
+    <ellipse cx="81" cy="34" rx="3.3" ry="6.5" transform="rotate(68 81 34)" fill="#ffffff"/>
+    <ellipse cx="14" cy="48" rx="3.3" ry="6.5" transform="rotate(-82 14 48)" fill="#ffffff"/>
+    <ellipse cx="86" cy="48" rx="3.3" ry="6.5" transform="rotate(82 86 48)" fill="#d0d4da"/>
+    <ellipse cx="22" cy="60" rx="3" ry="5.8" transform="rotate(-112 22 60)" fill="#ffffff"/>
+    <ellipse cx="78" cy="60" rx="3" ry="5.8" transform="rotate(112 78 60)" fill="#ffffff"/>
+    <!-- Листья серебристо-серые -->
+    <ellipse cx="36" cy="29" rx="3.1" ry="6" transform="rotate(-28 36 29)" fill="#c8ccd2"/>
+    <ellipse cx="63" cy="29" rx="3.1" ry="6" transform="rotate(28 63 29)" fill="#c8ccd2"/>
+    <ellipse cx="31" cy="42" rx="3" ry="5.8" transform="rotate(-52 31 42)" fill="#c8ccd2"/>
+    <ellipse cx="69" cy="42" rx="3" ry="5.8" transform="rotate(52 69 42)" fill="#c8ccd2"/>
+  </svg>`;
+}
+
 const I18N = {
   ru: {
     pageTitle: "edu-check — Школьная система",
@@ -48,8 +76,8 @@ const I18N = {
     statStaff: "Сотрудники",
     statStudents: "Ученики",
     statParents: "Родители",
-    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей. За отметку «Был» ученик получает +4 балла для магазина.",
-    guestStartText: "Вы вошли в режиме просмотра. За каждый урок без опозданий («Был») начисляется +4 балла.",
+    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей. За отметку «Был» ученик получает +4 коина для магазина.",
+    guestStartText: "Вы вошли в режиме просмотра. За каждый урок без опозданий («Был») начисляется +4 коина.",
     noClasses: "Классов пока нет.",
     noStudents: "В этом классе пока нет учеников.",
     noParents: "Родителей пока нет.",
@@ -74,7 +102,7 @@ const I18N = {
     emptySlotText: "Нет урока",
     gradesCol: "Оценки (0–10)",
     attendanceCol: "Посещаемость",
-    pointsCol: "Баллы",
+    pointsCol: "Коины",
     actionCol: "Действие",
     writeGrade: "Вписать",
     present: "Был",
@@ -108,23 +136,23 @@ const I18N = {
     resetConfirm: "Удалить все классы, учителей, родителей, уроки и оценки и начать заново?",
     // Магазин
     shopTitle: "Магазин бонусов",
-    shopRuleHint: "За посещение урока без опоздания («Был») ученик получает +4 балла.",
+    shopRuleHint: "За посещение урока без опоздания («Был») ученик получает +4 коина.",
     addShopItemBtn: "+ Добавить товар",
     shopModalTitle: "Новый товар в магазин",
     shopItemTitleLbl: "Название приза / бонуса",
     shopItemTitlePh: "Например: +1 балл к тесту или Ручка",
-    shopItemPriceLbl: "Цена (в баллах)",
+    shopItemPriceLbl: "Цена (в коинах)",
     shopItemDescLbl: "Описание (необязательно)",
     shopItemDescPh: "Обмен на уроке у учителя",
+    shopItemPhotoLbl: "Фото товара (необязательно, любой размер)",
     yourBalance: "Ваш баланс",
-    ptsShort: "б.",
     buyBtn: "Купить",
     deleteBtn: "Удалить",
     noShopItems: "В магазине пока нет товаров.",
-    notEnoughPts: "Недостаточно баллов",
+    notEnoughPts: "Недостаточно коинов",
     boughtToast: "Успешно куплено!",
-    pointsAddedToast: "+4 балла начислено!",
-    pointsRemovedToast: "-4 балла (отмена отметки «Был»)",
+    pointsAddedToast: "+4 коина начислено!",
+    pointsRemovedToast: "-4 коина (отмена отметки «Был»)",
     purchasesHistory: "История покупок",
     noPurchases: "Покупок пока не было.",
     purchasedAt: "Дата"
@@ -168,8 +196,8 @@ const I18N = {
     statStaff: "Staff",
     statStudents: "Students",
     statParents: "Parents",
-    quickStartText: "Create classes, add leaders, teachers, students, and parents. Marking 'Present' grants +4 points for the Reward Shop.",
-    guestStartText: "You are in view-only mode. Arriving on time ('Present') grants +4 shop points.",
+    quickStartText: "Create classes, add leaders, teachers, students, and parents. Marking 'Present' grants +4 coins for the Reward Shop.",
+    guestStartText: "You are in view-only mode. Arriving on time ('Present') grants +4 shop coins.",
     noClasses: "No classes yet.",
     noStudents: "No students in this class yet.",
     noParents: "No parents yet.",
@@ -194,7 +222,7 @@ const I18N = {
     emptySlotText: "No lesson",
     gradesCol: "Grades (0–10)",
     attendanceCol: "Attendance",
-    pointsCol: "Points",
+    pointsCol: "Coins",
     actionCol: "Action",
     writeGrade: "Enter grade",
     present: "Present",
@@ -227,23 +255,23 @@ const I18N = {
     noAccessToast: "Director access only",
     resetConfirm: "Delete all classes, teachers, parents, lessons, and grades to start fresh?",
     shopTitle: "Reward Shop",
-    shopRuleHint: "Attending a lesson on time ('Present') earns +4 points.",
+    shopRuleHint: "Attending a lesson on time ('Present') earns +4 coins.",
     addShopItemBtn: "+ Add item",
     shopModalTitle: "New shop item",
     shopItemTitleLbl: "Reward / item name",
     shopItemTitlePh: "e.g., +1 Quiz Bonus or Pen",
-    shopItemPriceLbl: "Price (points)",
+    shopItemPriceLbl: "Price (coins)",
     shopItemDescLbl: "Description (optional)",
     shopItemDescPh: "Redeem with your teacher",
+    shopItemPhotoLbl: "Item photo (optional, any size)",
     yourBalance: "Your balance",
-    ptsShort: "pts",
     buyBtn: "Buy",
     deleteBtn: "Delete",
     noShopItems: "No items in the shop yet.",
-    notEnoughPts: "Not enough points",
+    notEnoughPts: "Not enough coins",
     boughtToast: "Purchased!",
-    pointsAddedToast: "+4 points added!",
-    pointsRemovedToast: "-4 points (Present status removed)",
+    pointsAddedToast: "+4 coins added!",
+    pointsRemovedToast: "-4 coins (Present status removed)",
     purchasesHistory: "Purchase History",
     noPurchases: "No purchases yet.",
     purchasedAt: "Date"
@@ -287,8 +315,8 @@ const I18N = {
     statStaff: "Xodimlar",
     statStudents: "Oʻquvchilar",
     statParents: "Ota-onalar",
-    quickStartText: "Sinflar yarating, oʻqituvchi va oʻquvchilarni qoʻshing. «Keldi» belgisi uchun oʻquvchi doʻkon uchun +4 ball oladi.",
-    guestStartText: "Siz koʻrish rejimidasiz. Darsga kechikmay kelish («Keldi») uchun +4 ball beriladi.",
+    quickStartText: "Sinflar yarating, oʻqituvchi va oʻquvchilarni qoʻshing. «Keldi» belgisi uchun oʻquvchi doʻkon uchun +4 koin oladi.",
+    guestStartText: "Siz koʻrish rejimidasiz. Darsga kechikmay kelish («Keldi») uchun +4 koin beriladi.",
     noClasses: "Hozircha sinflar yoʻq.",
     noStudents: "Bu sinfda hozircha oʻquvchilar yoʻq.",
     noParents: "Hozircha ota-onalar yoʻq.",
@@ -313,7 +341,7 @@ const I18N = {
     emptySlotText: "Dars yoʻq",
     gradesCol: "Baholar (0–10)",
     attendanceCol: "Davomat",
-    pointsCol: "Ballar",
+    pointsCol: "Koinlar",
     actionCol: "Amal",
     writeGrade: "Baho yozish",
     present: "Keldi",
@@ -346,23 +374,23 @@ const I18N = {
     noAccessToast: "Faqat direktor uchun",
     resetConfirm: "Barcha sinflar, oʻqituvchilar, ota-onalar, darslar va baholarni oʻchirib noldan boshlaysizmi?",
     shopTitle: "Bonuslar doʻkoni",
-    shopRuleHint: "Darsga kechikmasdan kelgani («Keldi») uchun oʻquvchi +4 ball oladi.",
+    shopRuleHint: "Darsga kechikmasdan kelgani («Keldi») uchun oʻquvchi +4 koin oladi.",
     addShopItemBtn: "+ Tovar qoʻshish",
     shopModalTitle: "Doʻkonga yangi tovar",
     shopItemTitleLbl: "Sovgʻa / bonus nomi",
     shopItemTitlePh: "Masalan: Testga +1 ball yoki Ruchka",
-    shopItemPriceLbl: "Narxi (ballarda)",
+    shopItemPriceLbl: "Narxi (koinlarda)",
     shopItemDescLbl: "Tavsif (ixtiyoriy)",
     shopItemDescPh: "Oʻqituvchidan darsda olish mumkin",
+    shopItemPhotoLbl: "Tovar rasmi (ixtiyoriy, istalgan oʻlchamda)",
     yourBalance: "Sizning balansingiz",
-    ptsShort: "ball",
     buyBtn: "Sotib olish",
     deleteBtn: "Oʻchirish",
     noShopItems: "Doʻkonda hozircha tovarlar yoʻq.",
-    notEnoughPts: "Ballar yetarli emas",
+    notEnoughPts: "Koinlar yetarli emas",
     boughtToast: "Sotib olindi!",
-    pointsAddedToast: "+4 ball qoʻshildi!",
-    pointsRemovedToast: "-4 ball («Keldi» bekor qilindi)",
+    pointsAddedToast: "+4 koin qoʻshildi!",
+    pointsRemovedToast: "-4 koin («Keldi» bekor qilindi)",
     purchasesHistory: "Xaridlar tarixi",
     noPurchases: "Hozircha xaridlar yoʻq.",
     purchasedAt: "Sana"
@@ -466,7 +494,11 @@ function loadState() {
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn("Storage warning:", e);
+  }
   if (API_BASE_URL && API_BASE_URL.startsWith("https://")) {
     fetch(`${API_BASE_URL}/api/state`, {
       method: "POST",
@@ -490,6 +522,43 @@ function escapeHtml(str) {
 
 function getStudentPoints(student) {
   return Number(student?.points || 0);
+}
+
+// Сжатие фото любого размера в компактный DataURL, чтобы не перегружать память
+function compressImageFile(file, maxSide = 640, quality = 0.78) {
+  return new Promise((resolve) => {
+    if (!file) {
+      resolve("");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w > h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => resolve("");
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(file);
+  });
 }
 
 function getStaffDisplayName(staffObj) {
@@ -703,6 +772,7 @@ function applyTranslations() {
   document.getElementById("lbl-shop-price").textContent = t("shopItemPriceLbl");
   document.getElementById("lbl-shop-desc").textContent = t("shopItemDescLbl");
   document.getElementById("shopItemDescInput").placeholder = t("shopItemDescPh");
+  document.getElementById("lbl-shop-photo").textContent = t("shopItemPhotoLbl");
   document.getElementById("btn-save-shop-item").textContent = t("save");
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -722,7 +792,6 @@ function renderTopbarUserDropdown() {
 
   let visibleProfiles = [];
   if (isOwnerDirector()) {
-    // Директор может переключаться между сотрудниками и учениками (чтобы проверять магазин)
     visibleProfiles = [
       ...state.staff,
       ...state.students.map((st) => ({
@@ -820,7 +889,7 @@ function renderHomeTab() {
         <div>
           <div class="card-title">
             ${escapeHtml(getStaffDisplayName(user))}
-            ${user.role === "student" ? `<span class="points-badge" style="margin-left:8px;">${getStudentPoints(user)} ${t("ptsShort")}</span>` : ""}
+            ${user.role === "student" ? `<span class="points-badge" style="margin-left:8px;">${getStudentPoints(user)} ${getCoinIcon()}</span>` : ""}
           </div>
           <div class="muted">
             ${escapeHtml(displaySubject)}
@@ -885,7 +954,7 @@ function renderClassesTab() {
                                 ${st.phone ? `<span class="muted">· ${escapeHtml(st.phone)}</span>` : ""}
                               </span>
                               <span style="display:inline-flex; align-items:center; gap:8px;">
-                                <span class="points-badge">${getStudentPoints(st)} ${t("ptsShort")}</span>
+                                <span class="points-badge">${getStudentPoints(st)} ${getCoinIcon()}</span>
                                 ${isAdmin ? `<span class="muted">/link ${st.code}</span>` : ""}
                               </span>
                             </li>`
@@ -1169,7 +1238,7 @@ function renderJournalTab() {
                       return `
                         <tr>
                           <td><strong>${escapeHtml(st.name)}</strong></td>
-                          <td><span class="points-badge">${getStudentPoints(st)} ${t("ptsShort")}</span></td>
+                          <td><span class="points-badge">${getStudentPoints(st)} ${getCoinIcon()}</span></td>
                           <td>
                             <div class="grades-list">
                               ${
@@ -1188,7 +1257,7 @@ function renderJournalTab() {
                             ${
                               allowGrading
                                 ? `<div class="att-group">
-                                    <button type="button" class="att-btn ${attStatus === "present" ? "active-present" : ""}" onclick="setAttendance('${st.id}', 'present')">${t("present")} (+4)</button>
+                                    <button type="button" class="att-btn ${attStatus === "present" ? "active-present" : ""}" onclick="setAttendance('${st.id}', 'present')">${t("present")} (+4 ${getCoinIcon()})</button>
                                     <button type="button" class="att-btn ${attStatus === "late" ? "active-late" : ""}" onclick="setAttendance('${st.id}', 'late')">${t("late")}</button>
                                     <button type="button" class="att-btn ${attStatus === "absent" ? "active-absent" : ""}" onclick="setAttendance('${st.id}', 'absent')">${t("absent")}</button>
                                   </div>`
@@ -1229,10 +1298,10 @@ function renderShopTab() {
           <div class="card-title">${t("shopTitle")}</div>
           <div class="muted">${t("shopRuleHint")}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           ${
             isStudent
-              ? `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${t("yourBalance")}: ${currentPts} ${t("ptsShort")}</span>`
+              ? `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${t("yourBalance")}: ${currentPts} ${getCoinIcon("coin-icon-lg")}</span>`
               : ""
           }
           ${
@@ -1256,11 +1325,20 @@ function renderShopTab() {
                   return `
                     <div class="shop-card">
                       <div>
-                        <div class="shop-card-title">${escapeHtml(item.title)}</div>
-                        ${item.desc ? `<div class="shop-card-desc">${escapeHtml(item.desc)}</div>` : ""}
+                        ${
+                          item.photo
+                            ? `<div class="shop-card-img-wrap">
+                                 <img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" class="shop-card-img" />
+                               </div>`
+                            : ""
+                        }
+                        <div class="shop-card-body">
+                          <div class="shop-card-title">${escapeHtml(item.title)}</div>
+                          ${item.desc ? `<div class="shop-card-desc">${escapeHtml(item.desc)}</div>` : ""}
+                        </div>
                       </div>
                       <div class="shop-card-footer">
-                        <span class="shop-price">${item.price} ${t("ptsShort")}</span>
+                        <span class="shop-price">${item.price} ${getCoinIcon("coin-icon-lg")}</span>
                         <div style="display:flex; gap:6px;">
                           ${
                             isStudent
@@ -1310,7 +1388,7 @@ function renderShopTab() {
                         <tr>
                           <td><strong>${escapeHtml(p.studentName)}</strong></td>
                           <td>${escapeHtml(p.itemTitle)}</td>
-                          <td><span class="points-badge">-${p.price} ${t("ptsShort")}</span></td>
+                          <td><span class="points-badge">-${p.price} ${getCoinIcon()}</span></td>
                           <td class="muted">${escapeHtml(p.date)}</td>
                         </tr>
                       `
@@ -1324,14 +1402,24 @@ function renderShopTab() {
   `;
 }
 
+let pendingShopPhotoData = "";
+
 window.openShopItemModal = function () {
   if (!canAdminister()) {
     showToast(t("noAccessToast"));
     return;
   }
+  pendingShopPhotoData = "";
   document.getElementById("shopItemTitleInput").value = "";
   document.getElementById("shopItemPriceInput").value = "12";
   document.getElementById("shopItemDescInput").value = "";
+  const fileInput = document.getElementById("shopItemPhotoInput");
+  if (fileInput) fileInput.value = "";
+  const preview = document.getElementById("shopItemPhotoPreview");
+  if (preview) {
+    preview.innerHTML = "";
+    preview.classList.add("hidden");
+  }
   document.getElementById("shopItemModal").classList.remove("hidden");
 };
 
@@ -1746,7 +1834,6 @@ window.setAttendance = function (studentId, status) {
 
   state.attendance[attKey] = status;
 
-  // Начисление +4 баллов за статус "present" (Был) и отмена при переключении на другой статус
   const student = state.students.find((s) => s.id === studentId);
   if (student) {
     const currentPts = getStudentPoints(student);
@@ -1934,6 +2021,26 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(t("savedToast"));
   };
 
+  // Предпросмотр и сжатие фото при выборе файла в магазине
+  const shopPhotoInput = document.getElementById("shopItemPhotoInput");
+  if (shopPhotoInput) {
+    shopPhotoInput.onchange = async (e) => {
+      const file = e.target.files?.[0];
+      const preview = document.getElementById("shopItemPhotoPreview");
+      if (!file) {
+        pendingShopPhotoData = "";
+        preview.innerHTML = "";
+        preview.classList.add("hidden");
+        return;
+      }
+      pendingShopPhotoData = await compressImageFile(file);
+      if (pendingShopPhotoData) {
+        preview.innerHTML = `<img src="${pendingShopPhotoData}" alt="Preview" />`;
+        preview.classList.remove("hidden");
+      }
+    };
+  }
+
   document.getElementById("shopItemForm").onsubmit = (e) => {
     e.preventDefault();
     if (!canAdminister()) return;
@@ -1947,9 +2054,11 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "shp_" + Date.now(),
       title,
       price,
-      desc
+      desc,
+      photo: pendingShopPhotoData || ""
     });
 
+    pendingShopPhotoData = "";
     saveState();
     closeModal("shopItemModal");
     renderApp();
