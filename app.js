@@ -1,5 +1,12 @@
 const MAIN_DIRECTOR_TG_ID = 8914149525;
-const STORAGE_KEY = "edu_check_v7_data";
+const API_BASE_URL = window.location.origin;
+const STORAGE_KEY = "edu_check_v8_data";
+const POINTS_FOR_PRESENT = 4;
+
+const URL_PARAMS = new URLSearchParams(window.location.search);
+const PARAM_ROLE = URL_PARAMS.get("role");
+const PARAM_PID = URL_PARAMS.get("pid");
+const PARAM_LANG = URL_PARAMS.get("lang");
 
 const I18N = {
   ru: {
@@ -18,14 +25,17 @@ const I18N = {
     navParents: "Родители",
     navTimetable: "Календарь уроков",
     navJournal: "Журнал оценок",
+    navShop: "Магазин",
     defaultDirectorName: "Директор школы",
     defaultDirectorSubject: "Администрация",
-    guestViewerName: "Гость / Родитель",
+    guestViewerName: "Гость / Просмотр",
     guestViewerSubject: "Режим просмотра",
     roleLabel: "Роль",
     roleDirector: "Директор",
     roleHomeroom: "Классный руководитель",
     roleTeacher: "Учитель",
+    roleStudent: "Ученик",
+    roleParent: "Родитель",
     roleGuest: "Просмотр",
     days: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
     daysShort: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
@@ -38,8 +48,8 @@ const I18N = {
     statStaff: "Сотрудники",
     statStudents: "Ученики",
     statParents: "Родители",
-    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей с номером телефона (по желанию). Нажимайте на дни недели в календаре, чтобы назначать уроки.",
-    guestStartText: "Вы вошли в режиме просмотра. Создание классов, редактирование расписания и управление персоналом доступны только директору школы.",
+    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей. За отметку «Был» ученик получает +4 балла для магазина.",
+    guestStartText: "Вы вошли в режиме просмотра. За каждый урок без опозданий («Был») начисляется +4 балла.",
     noClasses: "Классов пока нет.",
     noStudents: "В этом классе пока нет учеников.",
     noParents: "Родителей пока нет.",
@@ -47,7 +57,7 @@ const I18N = {
     classNameInput: "Название класса (например, 8-А)",
     roomLabel: "Кабинет",
     subjectLabel: "Предмет",
-    phoneOptional: "Телефон (необязательно)",
+    phoneOptional: "Телефон (для входа в бота)",
     phonePlaceholder: "+998 90 123 45 67",
     homeroomLabel: "Классный руководитель",
     selectFromList: "— Выбрать из списка —",
@@ -64,6 +74,7 @@ const I18N = {
     emptySlotText: "Нет урока",
     gradesCol: "Оценки (0–10)",
     attendanceCol: "Посещаемость",
+    pointsCol: "Баллы",
     actionCol: "Действие",
     writeGrade: "Вписать",
     present: "Был",
@@ -92,9 +103,31 @@ const I18N = {
     writeGradeTitle: "Вписать оценку",
     gradeRange: "Оценка (от 0 до 10)",
     noteOptional: "Комментарий (необязательно)",
-    savedToast: "Сохранено",
+    savedToast: "Сохранено в базу",
     noAccessToast: "Доступно только директору",
-    resetConfirm: "Удалить все классы, учителей, родителей, уроки и оценки и начать заново?"
+    resetConfirm: "Удалить все классы, учителей, родителей, уроки и оценки и начать заново?",
+    // Магазин
+    shopTitle: "Магазин бонусов",
+    shopRuleHint: "За посещение урока без опоздания («Был») ученик получает +4 балла.",
+    addShopItemBtn: "+ Добавить товар",
+    shopModalTitle: "Новый товар в магазин",
+    shopItemTitleLbl: "Название приза / бонуса",
+    shopItemTitlePh: "Например: +1 балл к тесту или Ручка",
+    shopItemPriceLbl: "Цена (в баллах)",
+    shopItemDescLbl: "Описание (необязательно)",
+    shopItemDescPh: "Обмен на уроке у учителя",
+    yourBalance: "Ваш баланс",
+    ptsShort: "б.",
+    buyBtn: "Купить",
+    deleteBtn: "Удалить",
+    noShopItems: "В магазине пока нет товаров.",
+    notEnoughPts: "Недостаточно баллов",
+    boughtToast: "Успешно куплено!",
+    pointsAddedToast: "+4 балла начислено!",
+    pointsRemovedToast: "-4 балла (отмена отметки «Был»)",
+    purchasesHistory: "История покупок",
+    noPurchases: "Покупок пока не было.",
+    purchasedAt: "Дата"
   },
   en: {
     pageTitle: "edu-check — School System",
@@ -112,14 +145,17 @@ const I18N = {
     navParents: "Parents",
     navTimetable: "Lesson Calendar",
     navJournal: "Gradebook",
+    navShop: "Shop",
     defaultDirectorName: "School Director",
     defaultDirectorSubject: "Administration",
-    guestViewerName: "Guest / Parent",
+    guestViewerName: "Guest / Viewer",
     guestViewerSubject: "View-only mode",
     roleLabel: "Role",
     roleDirector: "Director",
     roleHomeroom: "Homeroom Teacher",
     roleTeacher: "Teacher",
+    roleStudent: "Student",
+    roleParent: "Parent",
     roleGuest: "Viewer",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     daysShort: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
@@ -132,8 +168,8 @@ const I18N = {
     statStaff: "Staff",
     statStudents: "Students",
     statParents: "Parents",
-    quickStartText: "Create classes, add leaders, teachers, students, and parents with optional phone numbers. Click any weekday in the calendar to assign lessons.",
-    guestStartText: "You are in view-only mode. Creating classes, editing schedules, and managing staff are restricted to the School Director.",
+    quickStartText: "Create classes, add leaders, teachers, students, and parents. Marking 'Present' grants +4 points for the Reward Shop.",
+    guestStartText: "You are in view-only mode. Arriving on time ('Present') grants +4 shop points.",
     noClasses: "No classes yet.",
     noStudents: "No students in this class yet.",
     noParents: "No parents yet.",
@@ -141,7 +177,7 @@ const I18N = {
     classNameInput: "Class name (e.g., 8-A)",
     roomLabel: "Room",
     subjectLabel: "Subject",
-    phoneOptional: "Phone number (optional)",
+    phoneOptional: "Phone number (for bot login)",
     phonePlaceholder: "+998 90 123 45 67",
     homeroomLabel: "Homeroom teacher",
     selectFromList: "— Select from list —",
@@ -158,6 +194,7 @@ const I18N = {
     emptySlotText: "No lesson",
     gradesCol: "Grades (0–10)",
     attendanceCol: "Attendance",
+    pointsCol: "Points",
     actionCol: "Action",
     writeGrade: "Enter grade",
     present: "Present",
@@ -186,9 +223,30 @@ const I18N = {
     writeGradeTitle: "Enter grade",
     gradeRange: "Grade (0 to 10)",
     noteOptional: "Note (optional)",
-    savedToast: "Saved",
+    savedToast: "Saved to database",
     noAccessToast: "Director access only",
-    resetConfirm: "Delete all classes, teachers, parents, lessons, and grades to start fresh?"
+    resetConfirm: "Delete all classes, teachers, parents, lessons, and grades to start fresh?",
+    shopTitle: "Reward Shop",
+    shopRuleHint: "Attending a lesson on time ('Present') earns +4 points.",
+    addShopItemBtn: "+ Add item",
+    shopModalTitle: "New shop item",
+    shopItemTitleLbl: "Reward / item name",
+    shopItemTitlePh: "e.g., +1 Quiz Bonus or Pen",
+    shopItemPriceLbl: "Price (points)",
+    shopItemDescLbl: "Description (optional)",
+    shopItemDescPh: "Redeem with your teacher",
+    yourBalance: "Your balance",
+    ptsShort: "pts",
+    buyBtn: "Buy",
+    deleteBtn: "Delete",
+    noShopItems: "No items in the shop yet.",
+    notEnoughPts: "Not enough points",
+    boughtToast: "Purchased!",
+    pointsAddedToast: "+4 points added!",
+    pointsRemovedToast: "-4 points (Present status removed)",
+    purchasesHistory: "Purchase History",
+    noPurchases: "No purchases yet.",
+    purchasedAt: "Date"
   },
   uz: {
     pageTitle: "edu-check — Maktab tizimi",
@@ -206,14 +264,17 @@ const I18N = {
     navParents: "Ota-onalar",
     navTimetable: "Darslar taqvimi",
     navJournal: "Baholar jurnali",
+    navShop: "Doʻkon",
     defaultDirectorName: "Maktab direktori",
     defaultDirectorSubject: "Maʼmuriyat",
-    guestViewerName: "Mehmon / Ota-ona",
+    guestViewerName: "Mehmon / Koʻrish",
     guestViewerSubject: "Koʻrish rejimi",
     roleLabel: "Lavozim",
     roleDirector: "Direktor",
     roleHomeroom: "Sinf rahbari",
     roleTeacher: "Oʻqituvchi",
+    roleStudent: "Oʻquvchi",
+    roleParent: "Ota-ona",
     roleGuest: "Koʻrish",
     days: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"],
     daysShort: ["Du", "Se", "Ch", "Pa", "Ju", "Sh"],
@@ -226,8 +287,8 @@ const I18N = {
     statStaff: "Xodimlar",
     statStudents: "Oʻquvchilar",
     statParents: "Ota-onalar",
-    quickStartText: "Sinflar yarating, rahbarlar, oʻqituvchilar, oʻquvchilar va ota-onalarni (telefon raqami ixtiyoriy) qoʻshing. Dars belgilash uchun taqvimdagi hafta kunini bosing.",
-    guestStartText: "Siz koʻrish rejimidasiz. Sinflar yaratish, dars jadvalini oʻzgartirish va xodimlarni boshqarish faqat direktor uchun ochiq.",
+    quickStartText: "Sinflar yarating, oʻqituvchi va oʻquvchilarni qoʻshing. «Keldi» belgisi uchun oʻquvchi doʻkon uchun +4 ball oladi.",
+    guestStartText: "Siz koʻrish rejimidasiz. Darsga kechikmay kelish («Keldi») uchun +4 ball beriladi.",
     noClasses: "Hozircha sinflar yoʻq.",
     noStudents: "Bu sinfda hozircha oʻquvchilar yoʻq.",
     noParents: "Hozircha ota-onalar yoʻq.",
@@ -235,7 +296,7 @@ const I18N = {
     classNameInput: "Sinf nomi (masalan, 8-A)",
     roomLabel: "Xona",
     subjectLabel: "Fan",
-    phoneOptional: "Telefon raqami (ixtiyoriy)",
+    phoneOptional: "Telefon raqami (botga kirish uchun)",
     phonePlaceholder: "+998 90 123 45 67",
     homeroomLabel: "Sinf rahbari",
     selectFromList: "— Roʻyxatdan tanlang —",
@@ -252,6 +313,7 @@ const I18N = {
     emptySlotText: "Dars yoʻq",
     gradesCol: "Baholar (0–10)",
     attendanceCol: "Davomat",
+    pointsCol: "Ballar",
     actionCol: "Amal",
     writeGrade: "Baho yozish",
     present: "Keldi",
@@ -280,9 +342,30 @@ const I18N = {
     writeGradeTitle: "Baho yozish",
     gradeRange: "Baho (0 dan 10 gacha)",
     noteOptional: "Izoh (ixtiyoriy)",
-    savedToast: "Saqlandi",
+    savedToast: "Bazaga saqlandi",
     noAccessToast: "Faqat direktor uchun",
-    resetConfirm: "Barcha sinflar, oʻqituvchilar, ota-onalar, darslar va baholarni oʻchirib noldan boshlaysizmi?"
+    resetConfirm: "Barcha sinflar, oʻqituvchilar, ota-onalar, darslar va baholarni oʻchirib noldan boshlaysizmi?",
+    shopTitle: "Bonuslar doʻkoni",
+    shopRuleHint: "Darsga kechikmasdan kelgani («Keldi») uchun oʻquvchi +4 ball oladi.",
+    addShopItemBtn: "+ Tovar qoʻshish",
+    shopModalTitle: "Doʻkonga yangi tovar",
+    shopItemTitleLbl: "Sovgʻa / bonus nomi",
+    shopItemTitlePh: "Masalan: Testga +1 ball yoki Ruchka",
+    shopItemPriceLbl: "Narxi (ballarda)",
+    shopItemDescLbl: "Tavsif (ixtiyoriy)",
+    shopItemDescPh: "Oʻqituvchidan darsda olish mumkin",
+    yourBalance: "Sizning balansingiz",
+    ptsShort: "ball",
+    buyBtn: "Sotib olish",
+    deleteBtn: "Oʻchirish",
+    noShopItems: "Doʻkonda hozircha tovarlar yoʻq.",
+    notEnoughPts: "Ballar yetarli emas",
+    boughtToast: "Sotib olindi!",
+    pointsAddedToast: "+4 ball qoʻshildi!",
+    pointsRemovedToast: "-4 ball («Keldi» bekor qilindi)",
+    purchasesHistory: "Xaridlar tarixi",
+    noPurchases: "Hozircha xaridlar yoʻq.",
+    purchasedAt: "Sana"
   }
 };
 
@@ -315,15 +398,24 @@ function detectTelegramUser() {
 const TG_USER = detectTelegramUser();
 
 function isOwnerDirector() {
-  if (!TG_USER) return true;
-  return Number(TG_USER.id) === Number(MAIN_DIRECTOR_TG_ID);
+  if (TG_USER) {
+    return Number(TG_USER.id) === Number(MAIN_DIRECTOR_TG_ID);
+  }
+  if (PARAM_ROLE && PARAM_ROLE !== "director") {
+    return false;
+  }
+  return true;
 }
 
 function getInitialState() {
+  let initialUser = isOwnerDirector() ? "dir_1" : "guest_1";
+  if (PARAM_PID && ["teacher", "homeroom", "student", "parent"].includes(PARAM_ROLE)) {
+    initialUser = PARAM_PID;
+  }
   return {
-    lang: "ru",
+    lang: ["ru", "en", "uz"].includes(PARAM_LANG) ? PARAM_LANG : "ru",
     theme: "sage",
-    activeUserId: isOwnerDirector() ? "dir_1" : "guest_1",
+    activeUserId: initialUser,
     activeTab: "home",
     selectedClassId: null,
     selectedDayIndex: 0,
@@ -345,7 +437,9 @@ function getInitialState() {
     parents: [],
     timetable: [],
     grades: [],
-    attendance: {}
+    attendance: {},
+    shopItems: [],
+    purchases: []
   };
 }
 
@@ -357,8 +451,13 @@ function loadState() {
     const base = getInitialState();
     if (!raw) return base;
     const merged = { ...base, ...JSON.parse(raw) };
+    if (!Array.isArray(merged.shopItems)) merged.shopItems = [];
+    if (!Array.isArray(merged.purchases)) merged.purchases = [];
+    if (["ru", "en", "uz"].includes(PARAM_LANG)) {
+      merged.lang = PARAM_LANG;
+    }
     if (!isOwnerDirector() && merged.activeUserId === "dir_1") {
-      merged.activeUserId = "guest_1";
+      merged.activeUserId = PARAM_PID || "guest_1";
     }
     return merged;
   } catch {
@@ -368,6 +467,13 @@ function loadState() {
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (API_BASE_URL && API_BASE_URL.startsWith("https://")) {
+    fetch(`${API_BASE_URL}/api/state`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    }).catch(() => {});
+  }
 }
 
 function t(key) {
@@ -380,6 +486,10 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function getStudentPoints(student) {
+  return Number(student?.points || 0);
 }
 
 function getStaffDisplayName(staffObj) {
@@ -405,6 +515,13 @@ function getActiveUser() {
   if (!isOwnerDirector()) {
     const foundStaff = state.staff.find((s) => s.id === state.activeUserId && s.role !== "director");
     if (foundStaff) return foundStaff;
+    const pidToFind = PARAM_PID || state.activeUserId;
+    if (pidToFind) {
+      const stu = state.students.find((s) => s.id === pidToFind);
+      if (stu) return { id: stu.id, name: stu.name, role: "student", subject: "", room: "", points: getStudentPoints(stu) };
+      const par = state.parents.find((p) => p.id === pidToFind);
+      if (par) return { id: par.id, name: par.name, role: "parent", subject: "", room: "" };
+    }
     return {
       id: "guest_1",
       name: "",
@@ -413,7 +530,11 @@ function getActiveUser() {
       room: ""
     };
   }
-  return state.staff.find((s) => s.id === state.activeUserId) || state.staff[0];
+  const foundInStaff = state.staff.find((s) => s.id === state.activeUserId);
+  if (foundInStaff) return foundInStaff;
+  const foundStu = state.students.find((s) => s.id === state.activeUserId);
+  if (foundStu) return { id: foundStu.id, name: foundStu.name, role: "student", subject: "", room: "", points: getStudentPoints(foundStu) };
+  return state.staff[0];
 }
 
 function canAdminister() {
@@ -423,7 +544,7 @@ function canAdminister() {
 
 function canGrade() {
   const u = getActiveUser();
-  if (u.role === "guest") return false;
+  if (u.role === "guest" || u.role === "student" || u.role === "parent") return false;
   if (u.role === "director") return isOwnerDirector();
   return u.role === "teacher" || u.role === "homeroom";
 }
@@ -537,11 +658,13 @@ function applyTranslations() {
   document.getElementById("nav-parents").textContent = t("navParents");
   document.getElementById("nav-timetable").textContent = t("navTimetable");
   document.getElementById("nav-journal").textContent = t("navJournal");
+  document.getElementById("nav-shop").textContent = t("navShop");
 
   document.getElementById("nav-parents").style.display = isAdmin ? "" : "none";
 
-  ["closeCreateBtn", "closeThemeBtn", "closeEditBtn", "closeLessonBtn", "closeGradeBtn"].forEach((id) => {
-    document.getElementById(id).textContent = t("closeBtn");
+  ["closeCreateBtn", "closeThemeBtn", "closeEditBtn", "closeLessonBtn", "closeGradeBtn", "closeShopBtn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = t("closeBtn");
   });
 
   document.getElementById("modalCreateTitle").textContent = t("createModalTitle");
@@ -574,6 +697,14 @@ function applyTranslations() {
   document.getElementById("lbl-grade-note").textContent = t("noteOptional");
   document.getElementById("btn-save-grade").textContent = t("writeGradeTitle");
 
+  document.getElementById("shopModalTitle").textContent = t("shopModalTitle");
+  document.getElementById("lbl-shop-title").textContent = t("shopItemTitleLbl");
+  document.getElementById("shopItemTitleInput").placeholder = t("shopItemTitlePh");
+  document.getElementById("lbl-shop-price").textContent = t("shopItemPriceLbl");
+  document.getElementById("lbl-shop-desc").textContent = t("shopItemDescLbl");
+  document.getElementById("shopItemDescInput").placeholder = t("shopItemDescPh");
+  document.getElementById("btn-save-shop-item").textContent = t("save");
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === state.lang);
   });
@@ -584,16 +715,25 @@ function renderTopbarUserDropdown() {
     director: t("roleDirector"),
     homeroom: t("roleHomeroom"),
     teacher: t("roleTeacher"),
+    student: t("roleStudent"),
+    parent: t("roleParent"),
     guest: t("roleGuest")
   };
 
   let visibleProfiles = [];
   if (isOwnerDirector()) {
-    visibleProfiles = state.staff;
+    // Директор может переключаться между сотрудниками и учениками (чтобы проверять магазин)
+    visibleProfiles = [
+      ...state.staff,
+      ...state.students.map((st) => ({
+        id: st.id,
+        name: st.name,
+        role: "student"
+      }))
+    ];
   } else {
-    const guestProfile = { id: "guest_1", role: "guest" };
-    const nonDirectors = state.staff.filter((s) => s.role !== "director");
-    visibleProfiles = [guestProfile, ...nonDirectors];
+    const activeU = getActiveUser();
+    visibleProfiles = [activeU];
   }
 
   const options = visibleProfiles.map((s) => ({
@@ -633,6 +773,7 @@ function renderApp() {
   else if (state.activeTab === "parents") root.innerHTML = renderParentsTab();
   else if (state.activeTab === "timetable") root.innerHTML = renderTimetableTab();
   else if (state.activeTab === "journal") root.innerHTML = renderJournalTab();
+  else if (state.activeTab === "shop") root.innerHTML = renderShopTab();
 
   const classDropdown = document.getElementById("pageClassDropdown");
   if (classDropdown && state.classes.length > 0) {
@@ -677,7 +818,10 @@ function renderHomeTab() {
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">${escapeHtml(getStaffDisplayName(user))}</div>
+          <div class="card-title">
+            ${escapeHtml(getStaffDisplayName(user))}
+            ${user.role === "student" ? `<span class="points-badge" style="margin-left:8px;">${getStudentPoints(user)} ${t("ptsShort")}</span>` : ""}
+          </div>
           <div class="muted">
             ${escapeHtml(displaySubject)}
             ${user.room ? " · " + t("roomLabel") + " " + escapeHtml(user.room) : ""}
@@ -736,8 +880,14 @@ function renderClassesTab() {
                         .map(
                           (st, idx) =>
                             `<li class="student-item">
-                              <span><strong>${idx + 1}. ${escapeHtml(st.name)}</strong> ${st.phone ? `<span class="muted">· ${escapeHtml(st.phone)}</span>` : ""}</span>
-                              ${isAdmin ? `<span class="muted">/link ${st.code}</span>` : ""}
+                              <span>
+                                <strong>${idx + 1}. ${escapeHtml(st.name)}</strong>
+                                ${st.phone ? `<span class="muted">· ${escapeHtml(st.phone)}</span>` : ""}
+                              </span>
+                              <span style="display:inline-flex; align-items:center; gap:8px;">
+                                <span class="points-badge">${getStudentPoints(st)} ${t("ptsShort")}</span>
+                                ${isAdmin ? `<span class="muted">/link ${st.code}</span>` : ""}
+                              </span>
                             </li>`
                         )
                         .join("")}
@@ -1004,6 +1154,7 @@ function renderJournalTab() {
                 <thead>
                   <tr>
                     <th>${t("fullName")}</th>
+                    <th>${t("pointsCol")}</th>
                     <th>${t("gradesCol")}</th>
                     <th>${t("attendanceCol")}</th>
                     ${allowGrading ? `<th>${t("actionCol")}</th>` : ""}
@@ -1018,6 +1169,7 @@ function renderJournalTab() {
                       return `
                         <tr>
                           <td><strong>${escapeHtml(st.name)}</strong></td>
+                          <td><span class="points-badge">${getStudentPoints(st)} ${t("ptsShort")}</span></td>
                           <td>
                             <div class="grades-list">
                               ${
@@ -1036,7 +1188,7 @@ function renderJournalTab() {
                             ${
                               allowGrading
                                 ? `<div class="att-group">
-                                    <button type="button" class="att-btn ${attStatus === "present" ? "active-present" : ""}" onclick="setAttendance('${st.id}', 'present')">${t("present")}</button>
+                                    <button type="button" class="att-btn ${attStatus === "present" ? "active-present" : ""}" onclick="setAttendance('${st.id}', 'present')">${t("present")} (+4)</button>
                                     <button type="button" class="att-btn ${attStatus === "late" ? "active-late" : ""}" onclick="setAttendance('${st.id}', 'late')">${t("late")}</button>
                                     <button type="button" class="att-btn ${attStatus === "absent" ? "active-absent" : ""}" onclick="setAttendance('${st.id}', 'absent')">${t("absent")}</button>
                                   </div>`
@@ -1062,6 +1214,164 @@ function renderJournalTab() {
     </div>
   `;
 }
+
+function renderShopTab() {
+  const isAdmin = canAdminister();
+  const user = getActiveUser();
+  const isStudent = user.role === "student";
+  const studentRecord = isStudent ? state.students.find((s) => s.id === user.id) : null;
+  const currentPts = studentRecord ? getStudentPoints(studentRecord) : 0;
+
+  return `
+    <div class="card" style="margin-bottom: 18px;">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${t("shopTitle")}</div>
+          <div class="muted">${t("shopRuleHint")}</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          ${
+            isStudent
+              ? `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${t("yourBalance")}: ${currentPts} ${t("ptsShort")}</span>`
+              : ""
+          }
+          ${
+            isAdmin
+              ? `<button type="button" class="btn btn-primary btn-sm" onclick="openShopItemModal()">${t("addShopItemBtn")}</button>`
+              : ""
+          }
+        </div>
+      </div>
+
+      ${
+        state.shopItems.length === 0
+          ? `<div class="empty-state">
+              <p>${t("noShopItems")}</p>
+              ${isAdmin ? `<button type="button" class="btn btn-primary" onclick="openShopItemModal()">${t("addShopItemBtn")}</button>` : ""}
+            </div>`
+          : `<div class="shop-grid">
+              ${state.shopItems
+                .map((item) => {
+                  const canAfford = isStudent && currentPts >= Number(item.price);
+                  return `
+                    <div class="shop-card">
+                      <div>
+                        <div class="shop-card-title">${escapeHtml(item.title)}</div>
+                        ${item.desc ? `<div class="shop-card-desc">${escapeHtml(item.desc)}</div>` : ""}
+                      </div>
+                      <div class="shop-card-footer">
+                        <span class="shop-price">${item.price} ${t("ptsShort")}</span>
+                        <div style="display:flex; gap:6px;">
+                          ${
+                            isStudent
+                              ? `<button type="button" class="btn btn-primary btn-sm" ${canAfford ? "" : "disabled"} onclick="buyShopItem('${item.id}')">${
+                                  canAfford ? t("buyBtn") : t("notEnoughPts")
+                                }</button>`
+                              : ""
+                          }
+                          ${
+                            isAdmin
+                              ? `<button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteShopItem('${item.id}')">${t("deleteBtn")}</button>`
+                              : ""
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>`
+      }
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">${t("purchasesHistory")}</div>
+      </div>
+      ${
+        state.purchases.length === 0
+          ? `<p class="muted">${t("noPurchases")}</p>`
+          : `<div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${t("fullName")}</th>
+                    <th>${t("shopItemTitleLbl")}</th>
+                    <th>${t("pointsCol")}</th>
+                    <th>${t("purchasedAt")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.purchases
+                    .slice()
+                    .reverse()
+                    .map(
+                      (p) => `
+                        <tr>
+                          <td><strong>${escapeHtml(p.studentName)}</strong></td>
+                          <td>${escapeHtml(p.itemTitle)}</td>
+                          <td><span class="points-badge">-${p.price} ${t("ptsShort")}</span></td>
+                          <td class="muted">${escapeHtml(p.date)}</td>
+                        </tr>
+                      `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+      }
+    </div>
+  `;
+}
+
+window.openShopItemModal = function () {
+  if (!canAdminister()) {
+    showToast(t("noAccessToast"));
+    return;
+  }
+  document.getElementById("shopItemTitleInput").value = "";
+  document.getElementById("shopItemPriceInput").value = "12";
+  document.getElementById("shopItemDescInput").value = "";
+  document.getElementById("shopItemModal").classList.remove("hidden");
+};
+
+window.deleteShopItem = function (itemId) {
+  if (!canAdminister()) return;
+  state.shopItems = state.shopItems.filter((i) => i.id !== itemId);
+  saveState();
+  renderApp();
+  showToast(t("savedToast"));
+};
+
+window.buyShopItem = function (itemId) {
+  const user = getActiveUser();
+  if (user.role !== "student") return;
+  const student = state.students.find((s) => s.id === user.id);
+  const item = state.shopItems.find((i) => i.id === itemId);
+  if (!student || !item) return;
+
+  const currentPts = getStudentPoints(student);
+  const price = Number(item.price);
+  if (currentPts < price) {
+    showToast(t("notEnoughPts"));
+    return;
+  }
+
+  student.points = currentPts - price;
+  state.purchases.push({
+    id: "pur_" + Date.now(),
+    studentId: student.id,
+    studentName: student.name,
+    itemId: item.id,
+    itemTitle: item.title,
+    price,
+    date: new Date().toLocaleString()
+  });
+
+  saveState();
+  renderApp();
+  showToast(t("boughtToast"));
+};
 
 window.shiftWeek = function (delta) {
   state.weekOffset = delta === 0 ? 0 : state.weekOffset + delta;
@@ -1295,7 +1605,8 @@ function renderCreateModalBody() {
         classId: selectedCls,
         name: document.getElementById("newStudentName").value.trim(),
         phone: document.getElementById("newStudentPhone").value.trim(),
-        code: state.students.length + 1
+        code: state.students.length + 1,
+        points: 0
       });
       saveState();
       closeModal("createModal");
@@ -1430,7 +1741,24 @@ window.setAttendance = function (studentId, status) {
   if (!canGrade()) return;
   const weekDates = getWeekDates(state.weekOffset);
   const activeDateIso = (weekDates[state.selectedDayIndex] || weekDates[0]).iso;
-  state.attendance[`${studentId}_${activeDateIso}`] = status;
+  const attKey = `${studentId}_${activeDateIso}`;
+  const prevStatus = state.attendance[attKey] || "";
+
+  state.attendance[attKey] = status;
+
+  // Начисление +4 баллов за статус "present" (Был) и отмена при переключении на другой статус
+  const student = state.students.find((s) => s.id === studentId);
+  if (student) {
+    const currentPts = getStudentPoints(student);
+    if (prevStatus !== "present" && status === "present") {
+      student.points = currentPts + POINTS_FOR_PRESENT;
+      showToast(t("pointsAddedToast"));
+    } else if (prevStatus === "present" && status !== "present") {
+      student.points = Math.max(0, currentPts - POINTS_FOR_PRESENT);
+      showToast(t("pointsRemovedToast"));
+    }
+  }
+
   saveState();
   renderApp();
 };
@@ -1605,6 +1933,43 @@ document.addEventListener("DOMContentLoaded", () => {
     renderApp();
     showToast(t("savedToast"));
   };
+
+  document.getElementById("shopItemForm").onsubmit = (e) => {
+    e.preventDefault();
+    if (!canAdminister()) return;
+    const title = document.getElementById("shopItemTitleInput").value.trim();
+    const price = Math.max(1, Math.round(Number(document.getElementById("shopItemPriceInput").value)));
+    const desc = document.getElementById("shopItemDescInput").value.trim();
+
+    if (!title || isNaN(price)) return;
+
+    state.shopItems.push({
+      id: "shp_" + Date.now(),
+      title,
+      price,
+      desc
+    });
+
+    saveState();
+    closeModal("shopItemModal");
+    renderApp();
+    showToast(t("savedToast"));
+  };
+
+  if (API_BASE_URL && API_BASE_URL.startsWith("https://")) {
+    fetch(`${API_BASE_URL}/api/state`)
+      .then((r) => r.json())
+      .then((remote) => {
+        if (remote && Array.isArray(remote.staff) && remote.staff.length > 0) {
+          state = { ...state, ...remote };
+          if (!Array.isArray(state.shopItems)) state.shopItems = [];
+          if (!Array.isArray(state.purchases)) state.purchases = [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderApp();
+        }
+      })
+      .catch(() => {});
+  }
 
   renderApp();
 });
