@@ -24,6 +24,7 @@
         </div>
 
         <div class="custom-select" id="userDropdown"></div>
+        <button type="button" class="points-badge header-balance-btn" id="headerBalanceBadge" onclick="openShopTab()"></button>
 
         <button type="button" class="btn btn-secondary" id="fullscreenBtn"></button>
         <button type="button" class="btn btn-secondary" id="openThemeBtn"></button>
@@ -67,7 +68,7 @@
   </div>
 
   <div class="modal-backdrop hidden" id="themeModal">
-    <div class="modal-card modal-sm">
+    <div class="modal-card modal-lg">
       <div class="modal-header">
         <h2 id="themeModalTitle"></h2>
         <button type="button" class="btn-close" data-close="themeModal" id="closeThemeBtn"></button>
@@ -171,7 +172,6 @@
     </div>
   </div>
 
-  <!-- Модальное окно добавления товара в магазин -->
   <div class="modal-backdrop hidden" id="shopItemModal">
     <div class="modal-card modal-sm">
       <div class="modal-header">
