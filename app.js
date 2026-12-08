@@ -1,7 +1,11 @@
 const MAIN_DIRECTOR_TG_ID = 8914149525;
 const API_BASE_URL = window.location.origin;
 const STORAGE_KEY = "edu_check_v8_data";
-const POINTS_FOR_PRESENT = 4;
+const ATTENDANCE_POINTS = {
+  present: 4, // Был
+  late: 2,    // Опоздал
+  absent: 0   // Не был (НБ)
+};
 
 const URL_PARAMS = new URLSearchParams(window.location.search);
 const PARAM_ROLE = URL_PARAMS.get("role");
@@ -76,8 +80,8 @@ const I18N = {
     statStaff: "Сотрудники",
     statStudents: "Ученики",
     statParents: "Родители",
-    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей. За отметку «Был» ученик получает +4 коина для магазина.",
-    guestStartText: "Вы вошли в режиме просмотра. За каждый урок без опозданий («Был») начисляется +4 коина.",
+    quickStartText: "Создавайте классы, добавляйте руководителей, учителей, учеников и родителей. За «Был» ученик получает +4 коина, за «Опоздал» — +2 коина, за «НБ» — 0.",
+    guestStartText: "Вы вошли в режиме просмотра. За «Был» начисляется +4 коина, за «Опоздал» — +2 коина, за «НБ» — 0.",
     noClasses: "Классов пока нет.",
     noStudents: "В этом классе пока нет учеников.",
     noParents: "Родителей пока нет.",
@@ -136,7 +140,9 @@ const I18N = {
     resetConfirm: "Удалить все классы, учителей, родителей, уроки и оценки и начать заново?",
     // Магазин
     shopTitle: "Магазин бонусов",
-    shopRuleHint: "За посещение урока без опоздания («Был») ученик получает +4 коина.",
+shopRuleHint: "За посещение без опозданий («Был») — +4 коина, за «Опоздал» — +2 коина, за «НБ» — 0.",
+    pointsAddedToast: "+{pts} коина начислено!",
+    pointsChangedToast: "Баланс обновлён ({diff} коина)",
     addShopItemBtn: "+ Добавить товар",
     shopModalTitle: "Новый товар в магазин",
     shopItemTitleLbl: "Название приза / бонуса",
@@ -196,8 +202,8 @@ const I18N = {
     statStaff: "Staff",
     statStudents: "Students",
     statParents: "Parents",
-    quickStartText: "Create classes, add leaders, teachers, students, and parents. Marking 'Present' grants +4 coins for the Reward Shop.",
-    guestStartText: "You are in view-only mode. Arriving on time ('Present') grants +4 shop coins.",
+    quickStartText: "Create classes, add leaders, teachers, students, and parents. 'Present' grants +4 coins, 'Late' +2 coins, 'Absent' 0.",
+    guestStartText: "You are in view-only mode. 'Present' grants +4 coins, 'Late' +2 coins, 'Absent' 0.",
     noClasses: "No classes yet.",
     noStudents: "No students in this class yet.",
     noParents: "No parents yet.",
@@ -255,7 +261,9 @@ const I18N = {
     noAccessToast: "Director access only",
     resetConfirm: "Delete all classes, teachers, parents, lessons, and grades to start fresh?",
     shopTitle: "Reward Shop",
-    shopRuleHint: "Attending a lesson on time ('Present') earns +4 coins.",
+    shopRuleHint: "'Present' earns +4 coins, 'Late' +2 coins, 'Absent' 0.",
+    pointsAddedToast: "+{pts} coins added!",
+    pointsChangedToast: "Balance updated ({diff} coins)",
     addShopItemBtn: "+ Add item",
     shopModalTitle: "New shop item",
     shopItemTitleLbl: "Reward / item name",
@@ -315,8 +323,8 @@ const I18N = {
     statStaff: "Xodimlar",
     statStudents: "Oʻquvchilar",
     statParents: "Ota-onalar",
-    quickStartText: "Sinflar yarating, oʻqituvchi va oʻquvchilarni qoʻshing. «Keldi» belgisi uchun oʻquvchi doʻkon uchun +4 koin oladi.",
-    guestStartText: "Siz koʻrish rejimidasiz. Darsga kechikmay kelish («Keldi») uchun +4 koin beriladi.",
+    quickStartText: "Sinflar yarating, oʻqituvchi va oʻquvchilarni qoʻshing. «Keldi» uchun +4 koin, «Kechikdi» uchun +2 koin, «Kelmagan» uchun 0 beriladi.",
+    guestStartText: "Siz koʻrish rejimidasiz. «Keldi» uchun +4 koin, «Kechikdi» uchun +2 koin, «Kelmagan» uchun 0 beriladi.",
     noClasses: "Hozircha sinflar yoʻq.",
     noStudents: "Bu sinfda hozircha oʻquvchilar yoʻq.",
     noParents: "Hozircha ota-onalar yoʻq.",
@@ -374,7 +382,9 @@ const I18N = {
     noAccessToast: "Faqat direktor uchun",
     resetConfirm: "Barcha sinflar, oʻqituvchilar, ota-onalar, darslar va baholarni oʻchirib noldan boshlaysizmi?",
     shopTitle: "Bonuslar doʻkoni",
-    shopRuleHint: "Darsga kechikmasdan kelgani («Keldi») uchun oʻquvchi +4 koin oladi.",
+    shopRuleHint: "«Keldi» uchun +4 koin, «Kechikdi» uchun +2 koin, «Kelmagan» uchun 0 beriladi.",
+    pointsAddedToast: "+{pts} koin qoʻshildi!",
+    pointsChangedToast: "Balans yangilandi ({diff} koin)",
     addShopItemBtn: "+ Tovar qoʻshish",
     shopModalTitle: "Doʻkonga yangi tovar",
     shopItemTitleLbl: "Sovgʻa / bonus nomi",
@@ -1258,8 +1268,8 @@ function renderJournalTab() {
                               allowGrading
                                 ? `<div class="att-group">
                                     <button type="button" class="att-btn ${attStatus === "present" ? "active-present" : ""}" onclick="setAttendance('${st.id}', 'present')">${t("present")} (+4 ${getCoinIcon()})</button>
-                                    <button type="button" class="att-btn ${attStatus === "late" ? "active-late" : ""}" onclick="setAttendance('${st.id}', 'late')">${t("late")}</button>
-                                    <button type="button" class="att-btn ${attStatus === "absent" ? "active-absent" : ""}" onclick="setAttendance('${st.id}', 'absent')">${t("absent")}</button>
+                                    <button type="button" class="att-btn ${attStatus === "late" ? "active-late" : ""}" onclick="setAttendance('${st.id}', 'late')">${t("late")} (+2 ${getCoinIcon()})</button>
+                                    <button type="button" class="att-btn ${attStatus === "absent" ? "active-absent" : ""}" onclick="setAttendance('${st.id}', 'absent')">${t("absent")} (0)</button>
                                   </div>`
                                 : `<span class="muted">${attStatus ? t(attStatus) : "—"}</span>`
                             }
@@ -1832,17 +1842,22 @@ window.setAttendance = function (studentId, status) {
   const attKey = `${studentId}_${activeDateIso}`;
   const prevStatus = state.attendance[attKey] || "";
 
+  if (prevStatus === status) return;
+
   state.attendance[attKey] = status;
 
   const student = state.students.find((s) => s.id === studentId);
   if (student) {
-    const currentPts = getStudentPoints(student);
-    if (prevStatus !== "present" && status === "present") {
-      student.points = currentPts + POINTS_FOR_PRESENT;
-      showToast(t("pointsAddedToast"));
-    } else if (prevStatus === "present" && status !== "present") {
-      student.points = Math.max(0, currentPts - POINTS_FOR_PRESENT);
-      showToast(t("pointsRemovedToast"));
+    const prevPts = ATTENDANCE_POINTS[prevStatus] ?? 0;
+    const newPts = ATTENDANCE_POINTS[status] ?? 0;
+    const diff = newPts - prevPts;
+
+    student.points = Math.max(0, getStudentPoints(student) + diff);
+
+    if (diff > 0) {
+      showToast(t("pointsAddedToast").replace("{pts}", diff));
+    } else if (diff < 0) {
+      showToast(t("pointsChangedToast").replace("{diff}", diff));
     }
   }
 
