@@ -21,7 +21,6 @@ function getCoinIcon(extraClass = "") {
     <path d="M13 88 Q50 75 87 88 L85 91 Q50 79 15 91 Z" fill="#ffffff"/>
     <path d="M45 83 C47 68 47 54 44 40 C40 31 32 26 23 23 C33 24 41 28 46 35 C47 26 48 19 49 14 C51 20 51 28 50 37 C56 30 65 25 75 23 C65 27 57 33 52 42 C51 50 51 56 51 61 C58 55 67 51 77 50 C67 53 58 58 52 66 C52 72 53 78 56 83 Z" fill="#ffffff"/>
     <path d="M47 55 C38 49 29 47 20 48 C29 49 38 52 46 59 Z" fill="#ffffff"/>
-    <!-- Листья белые -->
     <ellipse cx="49" cy="11" rx="3.2" ry="6.5" fill="#d0d4da"/>
     <ellipse cx="38" cy="16" rx="3.2" ry="6.2" transform="rotate(-22 38 16)" fill="#ffffff"/>
     <ellipse cx="60" cy="16" rx="3.2" ry="6.2" transform="rotate(22 60 16)" fill="#ffffff"/>
@@ -33,7 +32,6 @@ function getCoinIcon(extraClass = "") {
     <ellipse cx="86" cy="48" rx="3.3" ry="6.5" transform="rotate(82 86 48)" fill="#d0d4da"/>
     <ellipse cx="22" cy="60" rx="3" ry="5.8" transform="rotate(-112 22 60)" fill="#ffffff"/>
     <ellipse cx="78" cy="60" rx="3" ry="5.8" transform="rotate(112 78 60)" fill="#ffffff"/>
-    <!-- Листья серебристо-серые -->
     <ellipse cx="36" cy="29" rx="3.1" ry="6" transform="rotate(-28 36 29)" fill="#c8ccd2"/>
     <ellipse cx="63" cy="29" rx="3.1" ry="6" transform="rotate(28 63 29)" fill="#c8ccd2"/>
     <ellipse cx="31" cy="42" rx="3" ry="5.8" transform="rotate(-52 31 42)" fill="#c8ccd2"/>
@@ -118,15 +116,14 @@ const I18N = {
     ctabStaff: "2. Руководитель",
     ctabStudent: "3. Ученик",
     ctabParent: "4. Родитель",
-    themeModalTitle: "Стиль сайта (комфорт для глаз)",
-    themeSageName: "Оливковая бумага",
-    themeSageDesc: "Мягкий зелёно-серый фон без бликов",
-    themeSandName: "Тёплый песок",
-    themeSandDesc: "Кремовый оттенок, снижает синий свет",
-    themeSlateName: "Спокойный сланец",
-    themeSlateDesc: "Матовый серо-голубой тон",
-    themeDarkName: "Тёмный графит",
-    themeDarkDesc: "Комфортный ночной режим",
+    themeModalTitle: "Цвета сайта (комфорт для глаз)",
+    lightThemesGroup: "Светлые и белые темы",
+    darkThemesGroup: "Тёмные и чёрные темы",
+    customThemeGroup: "Своя тема (кастомная)",
+    customBgLabel: "Фон",
+    customCardLabel: "Карточки",
+    customAccentLabel: "Кнопки",
+    applyCustomThemeBtn: "Применить свою тему",
     editModalTitle: "Изменить данные профиля",
     fullName: "ФИО",
     save: "Сохранить",
@@ -239,15 +236,14 @@ const I18N = {
     ctabStaff: "2. Leader",
     ctabStudent: "3. Student",
     ctabParent: "4. Parent",
-    themeModalTitle: "Site style (eye comfort)",
-    themeSageName: "Olive Paper",
-    themeSageDesc: "Soft sage-gray without glare",
-    themeSandName: "Warm Sand",
-    themeSandDesc: "Creamy tone reducing blue light",
-    themeSlateName: "Calm Slate",
-    themeSlateDesc: "Matte cool blue-gray palette",
-    themeDarkName: "Dark Graphite",
-    themeDarkDesc: "Low-glare night mode",
+    themeModalTitle: "Site colors (eye comfort)",
+    lightThemesGroup: "Light & White themes",
+    darkThemesGroup: "Dark & Black themes",
+    customThemeGroup: "Custom theme",
+    customBgLabel: "Background",
+    customCardLabel: "Cards",
+    customAccentLabel: "Buttons",
+    applyCustomThemeBtn: "Apply custom theme",
     editModalTitle: "Edit profile details",
     fullName: "Full name",
     save: "Save",
@@ -360,15 +356,14 @@ const I18N = {
     ctabStaff: "2. Rahbar",
     ctabStudent: "3. Oʻquvchi",
     ctabParent: "4. Ota-ona",
-    themeModalTitle: "Sayt uslubi (koʻzga qulay)",
-    themeSageName: "Zaytun qogʻoz",
-    themeSageDesc: "Yaltirashsiz yumshoq yashil-kulrang fon",
-    themeSandName: "Iliq qum",
-    themeSandDesc: "Koʻk nurni kamaytiruvchi qaymoqrang uslub",
-    themeSlateName: "Sokin shifer",
-    themeSlateDesc: "Mat rangli kulrang-moviy ohang",
-    themeDarkName: "Toʻq grafit",
-    themeDarkDesc: "Koʻzni charchatmaydigan tungi rejim",
+    themeModalTitle: "Sayt ranglari (koʻzga qulay)",
+    lightThemesGroup: "Yorugʻ va oq mavzular",
+    darkThemesGroup: "Qorongʻi va qora mavzular",
+    customThemeGroup: "Shaxsiy mavzu (kastom)",
+    customBgLabel: "Fon",
+    customCardLabel: "Kartochkalar",
+    customAccentLabel: "Tugmalar",
+    applyCustomThemeBtn: "Shaxsiy mavzuni qoʻllash",
     editModalTitle: "Profil maʼlumotlarini oʻzgartirish",
     fullName: "F.I.Sh.",
     save: "Saqlash",
@@ -407,12 +402,95 @@ const I18N = {
   }
 };
 
+// 16 готовых палитр (светлые + тёмные)
 const THEMES = [
-  { id: "sage", nameKey: "themeSageName", descKey: "themeSageDesc", colors: ["#e5eae1", "#f2f5ef", "#336151"] },
-  { id: "sand", nameKey: "themeSandName", descKey: "themeSandDesc", colors: ["#ebe5d8", "#f5f1e8", "#6c5838"] },
-  { id: "slate", nameKey: "themeSlateName", descKey: "themeSlateDesc", colors: ["#e2e7ec", "#f0f3f6", "#365975"] },
-  { id: "dark", nameKey: "themeDarkName", descKey: "themeDarkDesc", colors: ["#181c1a", "#212624", "#52947c"] }
+  // Светлые и белые
+  { id: "pure-white", group: "light", label: { ru: "Чистый белый", en: "Pure White", uz: "Toza oq" }, colors: ["#f5f6f8", "#ffffff", "#2563eb"] },
+  { id: "bw-light", group: "light", label: { ru: "Чёрно-белый", en: "Black & White", uz: "Qora-oq" }, colors: ["#f2f2f2", "#ffffff", "#111111"] },
+  { id: "sage", group: "light", label: { ru: "Оливковая бумага", en: "Olive Paper", uz: "Zaytun qogʻoz" }, colors: ["#e5eae1", "#f2f5ef", "#336151"] },
+  { id: "sand", group: "light", label: { ru: "Тёплый песок", en: "Warm Sand", uz: "Iliq qum" }, colors: ["#ebe5d8", "#f5f1e8", "#6c5838"] },
+  { id: "slate", group: "light", label: { ru: "Спокойный сланец", en: "Calm Slate", uz: "Sokin shifer" }, colors: ["#e2e7ec", "#f0f3f6", "#365975"] },
+  { id: "mint", group: "light", label: { ru: "Мятный бриз", en: "Mint Breeze", uz: "Yalpiz shabada" }, colors: ["#e0eeea", "#f0f8f6", "#1f7a68"] },
+  { id: "lavender", group: "light", label: { ru: "Лавандовый туман", en: "Lavender Mist", uz: "Lavanda tumani" }, colors: ["#eae7f2", "#f5f3fa", "#5b4b8a"] },
+  { id: "peach", group: "light", label: { ru: "Персиковый шёлк", en: "Peach Silk", uz: "Shaftoli ipak" }, colors: ["#f2e6df", "#faf3ef", "#9c4f32"] },
+  { id: "sky", group: "light", label: { ru: "Небесная лазурь", en: "Sky Azure", uz: "Moviy osmon" }, colors: ["#e2edf5", "#f1f7fc", "#226699"] },
+  // Тёмные и чёрные
+  { id: "amoled-black", group: "dark", label: { ru: "Чёрный AMOLED", en: "AMOLED Black", uz: "AMOLED qora" }, colors: ["#050505", "#111111", "#3b82f6"] },
+  { id: "bw-dark", group: "dark", label: { ru: "Бело-чёрный (ночь)", en: "White & Black", uz: "Oq-qora (tun)" }, colors: ["#0a0a0a", "#141414", "#ffffff"] },
+  { id: "dark", group: "dark", label: { ru: "Тёмный графит", en: "Dark Graphite", uz: "Toʻq grafit" }, colors: ["#181c1a", "#212624", "#52947c"] },
+  { id: "midnight", group: "dark", label: { ru: "Полночный синий", en: "Midnight Blue", uz: "Yarim tun koʻki" }, colors: ["#0f1622", "#162030", "#4f8ef7"] },
+  { id: "forest-dark", group: "dark", label: { ru: "Ночной лес", en: "Night Forest", uz: "Tungi oʻrmon" }, colors: ["#101914", "#17241d", "#48a878"] },
+  { id: "espresso", group: "dark", label: { ru: "Тёмный эспрессо", en: "Dark Espresso", uz: "Toʻq espresso" }, colors: ["#1a1512", "#241e1a", "#c88a55"] },
+  { id: "nord", group: "dark", label: { ru: "Северный норд", en: "Arctic Nord", uz: "Shimoliy nord" }, colors: ["#242933", "#2e3440", "#88c0d0"] }
 ];
+
+// Утилиты цвета для генерации кастомной темы с идеальным контрастом
+function hexToRgb(hex) {
+  const clean = String(hex || "#000000").replace("#", "");
+  const num = parseInt(clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean, 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+function rgbToHex(r, g, b) {
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  return "#" + [clamp(r), clamp(g), clamp(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+function mixHex(hex1, hex2, weight = 0.5) {
+  const c1 = hexToRgb(hex1);
+  const c2 = hexToRgb(hex2);
+  return rgbToHex(
+    c1.r * (1 - weight) + c2.r * weight,
+    c1.g * (1 - weight) + c2.g * weight,
+    c1.b * (1 - weight) + c2.b * weight
+  );
+}
+
+function isColorDark(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance < 0.5;
+}
+
+function applyCustomThemeVars(customCfg) {
+  const root = document.documentElement;
+  const cfg = customCfg || { bg: "#1c222d", card: "#252d3b", accent: "#38bdf8" };
+  const darkBg = isColorDark(cfg.bg);
+  const darkAccent = isColorDark(cfg.accent);
+
+  const elevated = darkBg ? mixHex(cfg.card, "#ffffff", 0.05) : mixHex(cfg.card, "#ffffff", 0.5);
+  const subtle = darkBg ? mixHex(cfg.card, "#ffffff", 0.1) : mixHex(cfg.bg, "#000000", 0.06);
+  const border = darkBg ? mixHex(cfg.card, "#ffffff", 0.18) : mixHex(cfg.bg, "#000000", 0.15);
+  const textMain = darkBg ? "#f1f5f9" : "#182026";
+  const textMuted = darkBg ? "#9aa5b4" : "#566370";
+  const accentHover = darkAccent ? mixHex(cfg.accent, "#ffffff", 0.15) : mixHex(cfg.accent, "#000000", 0.15);
+  const accentSoft = mixHex(cfg.card, cfg.accent, darkBg ? 0.25 : 0.16);
+  const accentContrast = darkAccent ? "#ffffff" : "#111111";
+
+  root.setAttribute("data-theme", "custom");
+  root.setAttribute("data-is-dark", darkBg ? "true" : "false");
+  root.style.setProperty("--bg-page", cfg.bg);
+  root.style.setProperty("--bg-card", cfg.card);
+  root.style.setProperty("--bg-elevated", elevated);
+  root.style.setProperty("--bg-subtle", subtle);
+  root.style.setProperty("--border", border);
+  root.style.setProperty("--text-main", textMain);
+  root.style.setProperty("--text-muted", textMuted);
+  root.style.setProperty("--accent", cfg.accent);
+  root.style.setProperty("--accent-hover", accentHover);
+  root.style.setProperty("--accent-soft", accentSoft);
+  root.style.setProperty("--accent-contrast", accentContrast);
+}
+
+function clearCustomThemeVars() {
+  const root = document.documentElement;
+  root.removeAttribute("data-is-dark");
+  [
+    "--bg-page", "--bg-card", "--bg-elevated", "--bg-subtle", "--border",
+    "--text-main", "--text-muted", "--accent", "--accent-hover",
+    "--accent-soft", "--accent-contrast"
+  ].forEach((v) => root.style.removeProperty(v));
+}
 
 function detectTelegramUser() {
   try {
@@ -453,6 +531,7 @@ function getInitialState() {
   return {
     lang: ["ru", "en", "uz"].includes(PARAM_LANG) ? PARAM_LANG : "ru",
     theme: "sage",
+    customTheme: { bg: "#1c222d", card: "#252d3b", accent: "#38bdf8" },
     activeUserId: initialUser,
     activeTab: "home",
     selectedClassId: null,
@@ -491,6 +570,7 @@ function loadState() {
     const merged = { ...base, ...JSON.parse(raw) };
     if (!Array.isArray(merged.shopItems)) merged.shopItems = [];
     if (!Array.isArray(merged.purchases)) merged.purchases = [];
+    if (!merged.customTheme) merged.customTheme = base.customTheme;
     if (["ru", "en", "uz"].includes(PARAM_LANG)) {
       merged.lang = PARAM_LANG;
     }
@@ -534,7 +614,6 @@ function getStudentPoints(student) {
   return Number(student?.points || 0);
 }
 
-// Сжатие фото любого размера в компактный DataURL
 function compressImageFile(file, maxSide = 640, quality = 0.78) {
   return new Promise((resolve) => {
     if (!file) {
@@ -713,9 +792,18 @@ function getWeekDates(weekOffset = 0) {
   return list;
 }
 
+function applyActiveTheme() {
+  if (state.theme === "custom") {
+    applyCustomThemeVars(state.customTheme);
+  } else {
+    clearCustomThemeVars();
+    document.documentElement.setAttribute("data-theme", state.theme || "sage");
+  }
+}
+
 function applyTranslations() {
   document.documentElement.lang = state.lang;
-  document.documentElement.setAttribute("data-theme", state.theme || "sage");
+  applyActiveTheme();
   document.title = t("pageTitle");
 
   document.getElementById("t-subtitle").textContent = t("subtitle");
@@ -1575,19 +1663,47 @@ window.selectDayAndOpen = function (dayIdx) {
 
 window.openThemeModal = function () {
   const body = document.getElementById("themeModalBody");
+  const lightThemes = THEMES.filter((th) => th.group === "light");
+  const darkThemes = THEMES.filter((th) => th.group === "dark");
+  const custom = state.customTheme || { bg: "#1c222d", card: "#252d3b", accent: "#38bdf8" };
+
+  const renderCard = (th) => `
+    <button type="button" class="theme-option ${state.theme === th.id ? "active" : ""}" onclick="setTheme('${th.id}')">
+      <div class="theme-swatches">
+        ${th.colors.map((c) => `<span class="swatch" style="background:${c};"></span>`).join("")}
+      </div>
+      <div style="font-weight:600; font-size:13.5px;">${escapeHtml(th.label[state.lang] || th.label.ru)}</div>
+    </button>
+  `;
+
   body.innerHTML = `
+    <div class="theme-section-label">${t("lightThemesGroup")}</div>
     <div class="theme-grid">
-      ${THEMES.map(
-        (th) => `
-          <button type="button" class="theme-option ${state.theme === th.id ? "active" : ""}" onclick="setTheme('${th.id}')">
-            <div class="theme-swatches">
-              ${th.colors.map((c) => `<span class="swatch" style="background:${c};"></span>`).join("")}
-            </div>
-            <div style="font-weight:600; font-size:14px; margin-bottom:2px;">${t(th.nameKey)}</div>
-            <div class="muted" style="font-size:12px;">${t(th.descKey)}</div>
-          </button>
-        `
-      ).join("")}
+      ${lightThemes.map(renderCard).join("")}
+    </div>
+
+    <div class="theme-section-label">${t("darkThemesGroup")}</div>
+    <div class="theme-grid">
+      ${darkThemes.map(renderCard).join("")}
+    </div>
+
+    <div class="custom-theme-box">
+      <div style="font-weight:700; font-size:14px;">${t("customThemeGroup")}</div>
+      <div class="custom-color-row">
+        <label class="color-picker-item">
+          <span>${t("customBgLabel")}</span>
+          <input type="color" id="customBgInput" value="${escapeHtml(custom.bg)}" oninput="previewCustomTheme()" />
+        </label>
+        <label class="color-picker-item">
+          <span>${t("customCardLabel")}</span>
+          <input type="color" id="customCardInput" value="${escapeHtml(custom.card)}" oninput="previewCustomTheme()" />
+        </label>
+        <label class="color-picker-item">
+          <span>${t("customAccentLabel")}</span>
+          <input type="color" id="customAccentInput" value="${escapeHtml(custom.accent)}" oninput="previewCustomTheme()" />
+        </label>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="saveCustomTheme()">${t("applyCustomThemeBtn")}</button>
     </div>
   `;
   document.getElementById("themeModal").classList.remove("hidden");
@@ -1598,6 +1714,25 @@ window.setTheme = function (themeId) {
   saveState();
   renderApp();
   openThemeModal();
+};
+
+window.previewCustomTheme = function () {
+  const bg = document.getElementById("customBgInput")?.value || "#1c222d";
+  const card = document.getElementById("customCardInput")?.value || "#252d3b";
+  const accent = document.getElementById("customAccentInput")?.value || "#38bdf8";
+  applyCustomThemeVars({ bg, card, accent });
+};
+
+window.saveCustomTheme = function () {
+  const bg = document.getElementById("customBgInput")?.value || "#1c222d";
+  const card = document.getElementById("customCardInput")?.value || "#252d3b";
+  const accent = document.getElementById("customAccentInput")?.value || "#38bdf8";
+  state.customTheme = { bg, card, accent };
+  state.theme = "custom";
+  saveState();
+  renderApp();
+  openThemeModal();
+  showToast(t("savedToast"));
 };
 
 window.openCreateModal = function (tab = "class", preselectClassId = null) {
@@ -1956,6 +2091,9 @@ function updateGradePreview(rawVal) {
 
 function closeModal(id) {
   document.getElementById(id).classList.add("hidden");
+  if (id === "themeModal") {
+    applyActiveTheme();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -2005,9 +2143,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (confirm(t("resetConfirm"))) {
       const keepLang = state.lang;
       const keepTheme = state.theme;
+      const keepCustom = state.customTheme;
       state = getInitialState();
       state.lang = keepLang;
       state.theme = keepTheme;
+      state.customTheme = keepCustom;
       saveState();
       renderApp();
     }
@@ -2113,7 +2253,6 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(t("savedToast"));
   };
 
-  // Предпросмотр и сжатие фото при выборе файла в магазине
   const shopPhotoInput = document.getElementById("shopItemPhotoInput");
   if (shopPhotoInput) {
     shopPhotoInput.onchange = async (e) => {
