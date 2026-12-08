@@ -1,4 +1,4 @@
-/* ===== 4 мягкие темы для комфорта глаз ===== */
+/* ===== 16 палитр для комфорта глаз + поддержка кастомной темы ===== */
 :root,
 [data-theme="sage"] {
   --bg-page: #e5eae1;
@@ -13,6 +13,36 @@
   --accent-soft: #d3e2db;
   --accent-contrast: #f4f7f2;
   --shadow: 0 8px 24px rgba(30, 42, 34, 0.12);
+}
+
+[data-theme="pure-white"] {
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --bg-elevated: #fafbfc;
+  --bg-subtle: #eceff3;
+  --border: #d8dee6;
+  --text-main: #181c22;
+  --text-muted: #5c6573;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #e0eaff;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(20, 28, 40, 0.08);
+}
+
+[data-theme="bw-light"] {
+  --bg-page: #f2f2f2;
+  --bg-card: #ffffff;
+  --bg-elevated: #fafafa;
+  --bg-subtle: #e6e6e6;
+  --border: #cccccc;
+  --text-main: #111111;
+  --text-muted: #555555;
+  --accent: #111111;
+  --accent-hover: #333333;
+  --accent-soft: #e5e5e5;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
 }
 
 [data-theme="sand"] {
@@ -45,6 +75,96 @@
   --shadow: 0 8px 24px rgba(25, 36, 48, 0.12);
 }
 
+[data-theme="mint"] {
+  --bg-page: #e0eeea;
+  --bg-card: #f0f8f6;
+  --bg-elevated: #f7fcfb;
+  --bg-subtle: #d0e4df;
+  --border: #b4d2ca;
+  --text-main: #1b2d29;
+  --text-muted: #4b6660;
+  --accent: #1f7a68;
+  --accent-hover: #175e50;
+  --accent-soft: #cde8e2;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(22, 46, 41, 0.1);
+}
+
+[data-theme="lavender"] {
+  --bg-page: #eae7f2;
+  --bg-card: #f5f3fa;
+  --bg-elevated: #faf9fd;
+  --bg-subtle: #ded9ea;
+  --border: #c7c0d8;
+  --text-main: #252131;
+  --text-muted: #5c556e;
+  --accent: #5b4b8a;
+  --accent-hover: #473a6e;
+  --accent-soft: #e1dcf0;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(36, 30, 52, 0.1);
+}
+
+[data-theme="peach"] {
+  --bg-page: #f2e6df;
+  --bg-card: #faf3ef;
+  --bg-elevated: #fdf9f7;
+  --bg-subtle: #e7d6cc;
+  --border: #d4beb2;
+  --text-main: #30231d;
+  --text-muted: #6b564c;
+  --accent: #9c4f32;
+  --accent-hover: #7d3e26;
+  --accent-soft: #eedad1;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(48, 34, 26, 0.1);
+}
+
+[data-theme="sky"] {
+  --bg-page: #e2edf5;
+  --bg-card: #f1f7fc;
+  --bg-elevated: #f8fbfe;
+  --bg-subtle: #d2e2ef;
+  --border: #b6cde0;
+  --text-main: #1b2836;
+  --text-muted: #4e6275;
+  --accent: #226699;
+  --accent-hover: #194f78;
+  --accent-soft: #d1e4f3;
+  --accent-contrast: #ffffff;
+  --shadow: 0 8px 24px rgba(24, 42, 60, 0.1);
+}
+
+[data-theme="amoled-black"] {
+  --bg-page: #050505;
+  --bg-card: #111111;
+  --bg-elevated: #191919;
+  --bg-subtle: #222222;
+  --border: #2e2e2e;
+  --text-main: #ededed;
+  --text-muted: #949494;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #17253d;
+  --accent-contrast: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="bw-dark"] {
+  --bg-page: #0a0a0a;
+  --bg-card: #141414;
+  --bg-elevated: #1d1d1d;
+  --bg-subtle: #262626;
+  --border: #363636;
+  --text-main: #f5f5f5;
+  --text-muted: #a3a3a3;
+  --accent: #ffffff;
+  --accent-hover: #e0e0e0;
+  --accent-soft: #2b2b2b;
+  --accent-contrast: #0a0a0a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
 [data-theme="dark"] {
   --bg-page: #181c1a;
   --bg-card: #212624;
@@ -60,8 +180,67 @@
   --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
+[data-theme="midnight"] {
+  --bg-page: #0f1622;
+  --bg-card: #162030;
+  --bg-elevated: #1d293d;
+  --bg-subtle: #24334b;
+  --border: #304361;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent: #4f8ef7;
+  --accent-hover: #6ba1ff;
+  --accent-soft: #1e3354;
+  --accent-contrast: #0b111c;
+  --shadow: 0 10px 28px rgba(4, 8, 16, 0.55);
+}
+
+[data-theme="forest-dark"] {
+  --bg-page: #101914;
+  --bg-card: #17241d;
+  --bg-elevated: #1e2e25;
+  --bg-subtle: #25382e;
+  --border: #324a3d;
+  --text-main: #dfece4;
+  --text-muted: #8fa698;
+  --accent: #48a878;
+  --accent-hover: #5bbf8d;
+  --accent-soft: #1d3b2c;
+  --accent-contrast: #0d1712;
+  --shadow: 0 10px 28px rgba(4, 12, 8, 0.55);
+}
+
+[data-theme="espresso"] {
+  --bg-page: #1a1512;
+  --bg-card: #241e1a;
+  --bg-elevated: #2d2520;
+  --bg-subtle: #362d27;
+  --border: #473b33;
+  --text-main: #ebe3dc;
+  --text-muted: #a6988d;
+  --accent: #c88a55;
+  --accent-hover: #d99c68;
+  --accent-soft: #3b2b1e;
+  --accent-contrast: #17120e;
+  --shadow: 0 10px 28px rgba(10, 6, 4, 0.55);
+}
+
+[data-theme="nord"] {
+  --bg-page: #242933;
+  --bg-card: #2e3440;
+  --bg-elevated: #3b4252;
+  --bg-subtle: #434c5e;
+  --border: #4c566a;
+  --text-main: #eceff4;
+  --text-muted: #aeb6c4;
+  --accent: #88c0d0;
+  --accent-hover: #9bd0df;
+  --accent-soft: #354754;
+  --accent-contrast: #1e232b;
+  --shadow: 0 10px 28px rgba(15, 18, 24, 0.45);
+}
+
 :root {
-  /* Шкала оценок: 0-5 красный, 6-7 жёлтый, 8-10 зелёный */
   --grade-red-bg: #f3dada;
   --grade-red-text: #8c2626;
   --grade-yellow-bg: #f5e7c6;
@@ -71,7 +250,14 @@
   --radius: 10px;
 }
 
-[data-theme="dark"] {
+[data-theme="amoled-black"],
+[data-theme="bw-dark"],
+[data-theme="dark"],
+[data-theme="midnight"],
+[data-theme="forest-dark"],
+[data-theme="espresso"],
+[data-theme="nord"],
+[data-is-dark="true"] {
   --grade-red-bg: #3e2323;
   --grade-red-text: #f09c9c;
   --grade-yellow-bg: #3d331d;
@@ -137,7 +323,6 @@ body {
   gap: 8px;
 }
 
-/* Переключатель языков EN / RU / UZ */
 .lang-switch {
   display: inline-flex;
   background: var(--bg-subtle);
@@ -162,7 +347,7 @@ body {
   color: var(--accent-contrast);
 }
 
-/* ===== Кастомный выпадающий список (не дефолтный select) ===== */
+/* ===== Кастомный выпадающий список ===== */
 .custom-select {
   position: relative;
   min-width: 190px;
@@ -414,7 +599,7 @@ input:focus {
   margin-bottom: 14px;
 }
 
-/* ===== Кастомный календарь и расписание (не дефолтные) ===== */
+/* ===== Календарь и расписание ===== */
 .calendar-bar {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
@@ -593,6 +778,7 @@ th {
 .att-group {
   display: inline-flex;
   gap: 5px;
+  flex-wrap: wrap;
 }
 
 .att-btn {
@@ -643,20 +829,37 @@ th {
   gap: 8px;
 }
 
+.theme-section-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+  margin: 14px 0 8px;
+}
+
+.theme-section-label:first-child {
+  margin-top: 0;
+}
+
 .theme-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 9px;
 }
 
 .theme-option {
   border: 1px solid var(--border);
   background: var(--bg-elevated);
   border-radius: 10px;
-  padding: 12px;
+  padding: 10px 11px;
   cursor: pointer;
   text-align: left;
   color: var(--text-main);
+}
+
+.theme-option:hover {
+  border-color: var(--accent);
 }
 
 .theme-option.active {
@@ -667,21 +870,67 @@ th {
 .theme-swatches {
   display: flex;
   gap: 5px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .swatch {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+/* Конструктор кастомной темы */
+.custom-theme-box {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-color-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 540px) {
+  .custom-color-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.color-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.color-picker-item input[type="color"] {
+  width: 34px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
 
 /* Модальные окна */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 20, 18, 0.5);
+  background: rgba(15, 20, 18, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -706,6 +955,10 @@ th {
 
 .modal-sm {
   max-width: 430px;
+}
+
+.modal-lg {
+  max-width: 680px;
 }
 
 .modal-header {
@@ -832,7 +1085,7 @@ body.is-mobile .container {
   padding: 0 12px;
 }
 
-/* ===== Магазин, фото товаров и иконка коина-дерева ===== */
+/* ===== Магазин, фото товаров, баланс и иконка коина-дерева ===== */
 .coin-icon {
   width: 18px;
   height: 18px;
@@ -858,6 +1111,18 @@ body.is-mobile .container {
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 700;
+}
+
+.header-balance-btn {
+  cursor: pointer;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.header-balance-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 
 .shop-grid {
