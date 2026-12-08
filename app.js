@@ -1,6 +1,7 @@
 const MAIN_DIRECTOR_TG_ID = 8914149525;
 const API_BASE_URL = window.location.origin;
 const STORAGE_KEY = "edu_check_v8_data";
+
 const ATTENDANCE_POINTS = {
   present: 4, // Был
   late: 2,    // Опоздал
@@ -138,11 +139,8 @@ const I18N = {
     savedToast: "Сохранено в базу",
     noAccessToast: "Доступно только директору",
     resetConfirm: "Удалить все классы, учителей, родителей, уроки и оценки и начать заново?",
-    // Магазин
     shopTitle: "Магазин бонусов",
-shopRuleHint: "За посещение без опозданий («Был») — +4 коина, за «Опоздал» — +2 коина, за «НБ» — 0.",
-    pointsAddedToast: "+{pts} коина начислено!",
-    pointsChangedToast: "Баланс обновлён ({diff} коина)",
+    shopRuleHint: "За посещение без опозданий («Был») — +4 коина, за «Опоздал» — +2 коина, за «НБ» — 0.",
     addShopItemBtn: "+ Добавить товар",
     shopModalTitle: "Новый товар в магазин",
     shopItemTitleLbl: "Название приза / бонуса",
@@ -152,13 +150,15 @@ shopRuleHint: "За посещение без опозданий («Был») �
     shopItemDescPh: "Обмен на уроке у учителя",
     shopItemPhotoLbl: "Фото товара (необязательно, любой размер)",
     yourBalance: "Ваш баланс",
+    totalBankLabel: "Банк класса",
+    studentsBalancesTitle: "Баланс коинов учеников",
     buyBtn: "Купить",
     deleteBtn: "Удалить",
     noShopItems: "В магазине пока нет товаров.",
     notEnoughPts: "Недостаточно коинов",
     boughtToast: "Успешно куплено!",
-    pointsAddedToast: "+4 коина начислено!",
-    pointsRemovedToast: "-4 коина (отмена отметки «Был»)",
+    pointsAddedToast: "+{pts} коина начислено!",
+    pointsChangedToast: "Баланс обновлён ({diff} коина)",
     purchasesHistory: "История покупок",
     noPurchases: "Покупок пока не было.",
     purchasedAt: "Дата"
@@ -262,8 +262,6 @@ shopRuleHint: "За посещение без опозданий («Был») �
     resetConfirm: "Delete all classes, teachers, parents, lessons, and grades to start fresh?",
     shopTitle: "Reward Shop",
     shopRuleHint: "'Present' earns +4 coins, 'Late' +2 coins, 'Absent' 0.",
-    pointsAddedToast: "+{pts} coins added!",
-    pointsChangedToast: "Balance updated ({diff} coins)",
     addShopItemBtn: "+ Add item",
     shopModalTitle: "New shop item",
     shopItemTitleLbl: "Reward / item name",
@@ -273,13 +271,15 @@ shopRuleHint: "За посещение без опозданий («Был») �
     shopItemDescPh: "Redeem with your teacher",
     shopItemPhotoLbl: "Item photo (optional, any size)",
     yourBalance: "Your balance",
+    totalBankLabel: "Total coins",
+    studentsBalancesTitle: "Student Coin Balances",
     buyBtn: "Buy",
     deleteBtn: "Delete",
     noShopItems: "No items in the shop yet.",
     notEnoughPts: "Not enough coins",
     boughtToast: "Purchased!",
-    pointsAddedToast: "+4 coins added!",
-    pointsRemovedToast: "-4 coins (Present status removed)",
+    pointsAddedToast: "+{pts} coins added!",
+    pointsChangedToast: "Balance updated ({diff} coins)",
     purchasesHistory: "Purchase History",
     noPurchases: "No purchases yet.",
     purchasedAt: "Date"
@@ -383,8 +383,6 @@ shopRuleHint: "За посещение без опозданий («Был») �
     resetConfirm: "Barcha sinflar, oʻqituvchilar, ota-onalar, darslar va baholarni oʻchirib noldan boshlaysizmi?",
     shopTitle: "Bonuslar doʻkoni",
     shopRuleHint: "«Keldi» uchun +4 koin, «Kechikdi» uchun +2 koin, «Kelmagan» uchun 0 beriladi.",
-    pointsAddedToast: "+{pts} koin qoʻshildi!",
-    pointsChangedToast: "Balans yangilandi ({diff} koin)",
     addShopItemBtn: "+ Tovar qoʻshish",
     shopModalTitle: "Doʻkonga yangi tovar",
     shopItemTitleLbl: "Sovgʻa / bonus nomi",
@@ -394,13 +392,15 @@ shopRuleHint: "За посещение без опозданий («Был») �
     shopItemDescPh: "Oʻqituvchidan darsda olish mumkin",
     shopItemPhotoLbl: "Tovar rasmi (ixtiyoriy, istalgan oʻlchamda)",
     yourBalance: "Sizning balansingiz",
+    totalBankLabel: "Jami koinlar",
+    studentsBalancesTitle: "Oʻquvchilar koin balansi",
     buyBtn: "Sotib olish",
     deleteBtn: "Oʻchirish",
     noShopItems: "Doʻkonda hozircha tovarlar yoʻq.",
     notEnoughPts: "Koinlar yetarli emas",
     boughtToast: "Sotib olindi!",
-    pointsAddedToast: "+4 koin qoʻshildi!",
-    pointsRemovedToast: "-4 koin («Keldi» bekor qilindi)",
+    pointsAddedToast: "+{pts} koin qoʻshildi!",
+    pointsChangedToast: "Balans yangilandi ({diff} koin)",
     purchasesHistory: "Xaridlar tarixi",
     noPurchases: "Hozircha xaridlar yoʻq.",
     purchasedAt: "Sana"
@@ -534,7 +534,7 @@ function getStudentPoints(student) {
   return Number(student?.points || 0);
 }
 
-// Сжатие фото любого размера в компактный DataURL, чтобы не перегружать память
+// Сжатие фото любого размера в компактный DataURL
 function compressImageFile(file, maxSide = 640, quality = 0.78) {
   return new Promise((resolve) => {
     if (!file) {
@@ -829,9 +829,43 @@ function renderTopbarUserDropdown() {
   });
 }
 
+window.openShopTab = function () {
+  state.activeTab = "shop";
+  saveState();
+  renderApp();
+};
+
+function renderHeaderBalance() {
+  const badge = document.getElementById("headerBalanceBadge");
+  if (!badge) return;
+
+  const user = getActiveUser();
+
+  if (user.role === "student") {
+    const stu = state.students.find((s) => s.id === user.id);
+    const pts = stu ? getStudentPoints(stu) : 0;
+    badge.innerHTML = `${t("yourBalance")}: <strong>${pts}</strong> ${getCoinIcon()}`;
+    badge.style.display = "inline-flex";
+  } else if (user.role === "parent") {
+    const par = state.parents.find((p) => p.id === user.id);
+    const stu = par ? state.students.find((s) => s.id === par.studentId) : null;
+    if (stu) {
+      badge.innerHTML = `${escapeHtml(stu.name)}: <strong>${getStudentPoints(stu)}</strong> ${getCoinIcon()}`;
+      badge.style.display = "inline-flex";
+    } else {
+      badge.style.display = "none";
+    }
+  } else {
+    const totalPts = state.students.reduce((sum, s) => sum + getStudentPoints(s), 0);
+    badge.innerHTML = `${t("totalBankLabel")}: <strong>${totalPts}</strong> ${getCoinIcon()}`;
+    badge.style.display = "inline-flex";
+  }
+}
+
 function renderApp() {
   applyTranslations();
   renderTopbarUserDropdown();
+  renderHeaderBalance();
 
   if (!canAdminister() && state.activeTab === "parents") {
     state.activeTab = "home";
@@ -1312,7 +1346,15 @@ function renderShopTab() {
           ${
             isStudent
               ? `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${t("yourBalance")}: ${currentPts} ${getCoinIcon("coin-icon-lg")}</span>`
-              : ""
+              : user.role === "parent"
+              ? (() => {
+                  const par = state.parents.find((p) => p.id === user.id);
+                  const child = par ? state.students.find((s) => s.id === par.studentId) : null;
+                  return child
+                    ? `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${escapeHtml(child.name)}: ${getStudentPoints(child)} ${getCoinIcon("coin-icon-lg")}</span>`
+                    : "";
+                })()
+              : `<span class="points-badge" style="font-size:14px; padding:6px 12px;">${t("totalBankLabel")}: ${state.students.reduce((s, st) => s + getStudentPoints(st), 0)} ${getCoinIcon("coin-icon-lg")}</span>`
           }
           ${
             isAdmin
@@ -1371,6 +1413,41 @@ function renderShopTab() {
             </div>`
       }
     </div>
+
+    ${
+      !isStudent && state.students.length > 0
+        ? `<div class="card" style="margin-bottom: 18px;">
+            <div class="card-header">
+              <div class="card-title">${t("studentsBalancesTitle")}</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>${t("fullName")}</th>
+                    <th>${t("classLabel")}</th>
+                    <th>${t("pointsCol")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.students
+                    .map((st) => {
+                      const cls = state.classes.find((c) => c.id === st.classId);
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(st.name)}</strong></td>
+                          <td>${cls ? escapeHtml(cls.name) : "—"}</td>
+                          <td><span class="points-badge">${getStudentPoints(st)} ${getCoinIcon()}</span></td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`
+        : ""
+    }
 
     <div class="card">
       <div class="card-header">
